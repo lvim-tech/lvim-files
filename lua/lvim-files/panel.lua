@@ -1572,10 +1572,14 @@ local function setup_autocmds()
                 return
             end
             local buf = api.nvim_win_get_buf(cw)
-            if vim.bo[buf].buftype ~= "" then
-                return
-            end
             local name = api.nvim_buf_get_name(buf)
+            -- the hex editor (lvim-hex) shows a file as `hex:///path` in an `acwrite` buffer: it is still that file
+            local hexed = name:match("^hex://(/.+)$")
+            if hexed then
+                name = hexed
+            elseif vim.bo[buf].buftype ~= "" and vim.bo[buf].filetype ~= "lvim-image" then
+                return -- (the image viewer is a `nofile` buffer named for its picture: that file is the one open)
+            end
             if name == "" then
                 return
             end
@@ -1593,6 +1597,19 @@ local function setup_autocmds()
             end
             state.followed = name
             reveal(name)
+        end,
+    })
+    -- The image viewer turns its buffer into `lvim-image` (nofile) AFTER the buffer is entered, so `BufEnter` saw a plain
+    -- buffer: once the filetype is set, run the follow handler again for the window that shows it.
+    api.nvim_create_autocmd("FileType", {
+        group = state.augroup,
+        pattern = "lvim-image",
+        callback = function()
+            vim.schedule(function()
+                if M.is_open() then
+                    pcall(api.nvim_exec_autocmds, "BufEnter", { group = state.augroup, modeline = false })
+                end
+            end)
         end,
     })
     -- External-change fallback. The per-directory fs_event watchers are best-effort: libuv drops events
