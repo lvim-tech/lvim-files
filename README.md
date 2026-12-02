@@ -31,8 +31,9 @@ pipeline:
 
 ## Installation
 
-Requires Neovim >= 0.12, [lvim-utils](https://github.com/lvim-tech/lvim-utils)
-and [lvim-ui](https://github.com/lvim-tech/lvim-ui). Optional integrations:
+Requires Neovim >= 0.12, [lvim-utils](https://github.com/lvim-tech/lvim-utils),
+[lvim-ui](https://github.com/lvim-tech/lvim-ui) and
+[lvim-common](https://github.com/lvim-tech/lvim-common). Optional integrations:
 [lvim-icons](https://github.com/lvim-tech/lvim-icons) (entry icons),
 [lvim-winpick](https://github.com/lvim-tech/lvim-winpick) (open in a picked
 window), [lvim-picker](https://github.com/lvim-tech/lvim-fuzzy-picker) (fuzzy tree
@@ -52,10 +53,14 @@ external plugin manager is needed.
 
 ### Native (vim.pack)
 
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) installs and loads the required plugins by itself (from
+`pack.lua`); other plugin managers do not, so list them as below.
+
 ```lua
 vim.pack.add({
     { src = "https://github.com/lvim-tech/lvim-utils" },
     { src = "https://github.com/lvim-tech/lvim-ui" },
+    { src = "https://github.com/lvim-tech/lvim-common" },
     { src = "https://github.com/lvim-tech/lvim-files" },
 })
 require("lvim-files").setup({})

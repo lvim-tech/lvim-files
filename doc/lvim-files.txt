@@ -19,6 +19,12 @@ CONTENTS                                              *lvim-files*
 
 lvim-files is a file manager with two presentations over ONE shared core:
 
+Requires Neovim >= 0.12, lvim-common, lvim-ui and lvim-utils. Optional:
+lvim-winpick (open in a picked window), lvim-picker (lvim-tech/lvim-fuzzy-picker,
+fuzzy tree jump), lvim-icons (entry icons).
+lvim-pack installs and loads the required plugins by itself (from pack.lua);
+other plugin managers do not, so list them yourself.
+
 The TREE PANEL is a persistent side split (fixed width, 'winfixwidth'):
 a lazily-loaded asynchronous directory tree with entry icons, git status
 badges (propagated to ancestor directories), per-file diagnostics badges and

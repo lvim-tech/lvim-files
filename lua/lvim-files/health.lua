@@ -1,5 +1,5 @@
 -- lvim-files.health: `:checkhealth lvim-files` — the hard dependencies (lvim-utils,
--- lvim-ui), the external tools the decorations and the trash-aware delete rely on (git,
+-- lvim-ui, lvim-common), the external tools the decorations and the trash-aware delete rely on (git,
 -- gio), and the optional lvim-tech integrations (lvim-icons, lvim-winpick, lvim-picker).
 -- Read-only: reports state, changes nothing.
 --
@@ -25,11 +25,15 @@ function M.check()
         health.error("Neovim >= 0.12 is required (the lvim-tech set targets 0.12; lvim-utils requires it)")
     end
 
-    for _, mod in ipairs({ "lvim-utils", "lvim-ui" }) do
-        if pcall(require, mod) then
-            health.ok(mod .. " is installed")
+    for _, dep in ipairs({
+        { "lvim-utils", "palette / merge" },
+        { "lvim-ui", "surface UI" },
+        { "lvim-common", "the gx adapter" },
+    }) do
+        if pcall(require, dep[1]) then
+            health.ok(dep[1] .. " is installed")
         else
-            health.error(mod .. " is required (palette / merge / surface UI).")
+            health.error(("%s is required (%s)."):format(dep[1], dep[2]))
         end
     end
 
