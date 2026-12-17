@@ -31,7 +31,7 @@ pipeline:
 
 ## Installation
 
-Requires Neovim >= 0.12, [lvim-utils](https://github.com/lvim-tech/lvim-utils),
+Requires Neovim >= 0.13, [lvim-utils](https://github.com/lvim-tech/lvim-utils),
 [lvim-ui](https://github.com/lvim-tech/lvim-ui) and
 [lvim-common](https://github.com/lvim-tech/lvim-common). Optional integrations:
 [lvim-icons](https://github.com/lvim-tech/lvim-icons) (entry icons),
