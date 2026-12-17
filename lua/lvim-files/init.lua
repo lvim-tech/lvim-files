@@ -63,10 +63,13 @@ local function complete(arglead, cmdline)
     return vim.fn.getcompletion(arglead, "dir")
 end
 
---- Replace netrw for DIRECTORY buffers with the edit view (opt-in via `hijack_netrw`).
+--- Replace netrw and the built-in listing for DIRECTORY buffers with the edit view (opt-in via `hijack_netrw`).
 local function hijack_netrw()
     vim.g.loaded_netrw = 1
     vim.g.loaded_netrwPlugin = 1
+    -- The built-in listing may already be sourced by now, so its autocmds are dropped as well.
+    vim.g.loaded_nvim_dir_plugin = true
+    pcall(vim.api.nvim_del_augroup_by_name, "nvim.dir")
     local group = vim.api.nvim_create_augroup("LvimFilesHijack", { clear = true })
     vim.api.nvim_create_autocmd("BufEnter", {
         group = group,
